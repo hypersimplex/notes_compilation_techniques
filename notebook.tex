@@ -132,7 +132,7 @@
 
   $idom^{-1}(y) = \{ x \}$ = inverse of immediate dominator = a set of nodes that $y$ immediately dominates
 
-  $idom$ or $idom^{-1}$ can be used to construct a dominator tree where a node's parent correspond to $idom(node)$ and a node's children correspond to $idom^{-1}(node)$
+  $idom$ or $idom^{-1}$ can be used to construct a dominator tree where a node's parent corresponds to $idom(node)$ and a node's children correspond to $idom^{-1}(node)$
 
   we can use the dominator tree to walk up from a target node towards the root in order to query if it is dominated by another node, eg:
   
@@ -143,7 +143,7 @@
     
   \section{Dominance Frontier}
 
-  for a node $x$, it is a set of nodes such that for each node $y$ in the set, $x$ does not strictly dominate $y$ and there exists a predecesstor $z$ of $y$ that is dominated by $x$
+  for a node $x$, it is a set of nodes such that for each node $y$ in the set, $x$ does not strictly dominate $y$ and there exists a predecessor $z$ of $y$ that is dominated by $x$
 
   $DF(x) = \{ y \}$ where $\neg(x\ sdom\ y)$ and $(\exists z \in pred(y))$ $x$ dom $z$
 
@@ -194,7 +194,7 @@
 
   phi-function occurs at CFG convergence point where incoming paths contain assignment(s) to target variable to different values in their paths
 
-  the minimal number of convergence points are computable using dominance frontier of each node where each node contains an assignment to the target variable
+  the minimal number of convergence points is computable using dominance frontier of each node where each node contains an assignment to the target variable
 
   for each node containing assignment / phi-function, convergence points are earliest points reachable from it that are not strictly dominated by the node
 
@@ -280,7 +280,7 @@
     // recursion using inverse immediate dominators /
     // children of the node in dominator tree
     //
-    // this traversal guarantees nodes that dominates
+    // this traversal guarantees nodes that dominate
     // the currently visited node have been visited
     // and that the `name_map` is populated with the
     // up-to-date mapping from those dominating nodes
@@ -453,7 +453,7 @@
     
   \section{Liveness Analysis}
 
-  purpose: compute variable at a program point to see whether if it is used by a code path later on
+  purpose: compute variable at a program point to see whether it is used by a code path later on
 
   domain: set of variables
 
@@ -471,11 +471,11 @@
 
   $in(B) = (out(B) - kill(B)) \cup gen(B)$
 
-  note: apply kill set first before applying gen set; and in and out is inverted due to backward cfg problem
+  note: apply kill set first before applying gen set; and in and out are inverted due to backward cfg problem
 
-  $gen(s) = use(s) = \{ x:\ if\ S: lhs = .. x .. \}$ = all variables referened in RHS of an assignment
+  $gen(s) = use(s) = \{ x:\ if\ s: lhs = .. x .. \}$ = all variables referenced in RHS of an assignment
 
-  $kill(s) = def(s) = \{ x:\ if\ S: x = ... \}$ = LHS variable in an assignment
+  $kill(s) = def(s) = \{ x:\ if\ s: x = ... \}$ = LHS variable in an assignment
 
   boundary condition:
 
@@ -490,7 +490,7 @@
 
   \section{Reaching Definition May-Analysis}
 
-  purpose: compute if there is at least 1 path incoming to the current program point has the definition $D: x = ...$ and there exists no reassignment of $x$ with something else after $D$
+  purpose: compute if there is at least 1 path incoming to the current program point that has the definition $D: x = ...$ and there exists no reassignment of $x$ with something else after $D$
   
   domain: set of definition sites
   
@@ -502,7 +502,7 @@
 
   $out(B) = (in(B) - kill(B)) \cup gen(B)$
   
-  kill(B) = existing definitions overwritten (involving variable being defined/assigned) in B; eg \verb|x = ...| where \verb|x| is assigned $\implies$ existing definition sites for `x` are killed
+  kill(B) = existing definitions overwritten (involving variable being defined/assigned) in B; eg \verb|x = ...| where \verb|x| is assigned $\implies$ existing definition sites for \verb|x| are killed
 
   gen(B) = locally exposed (those not killed within the basic block) new definitions in basic block B
 
@@ -516,7 +516,7 @@
 
   \section{Reaching Definition Must-Analysis}
 
-  purpose: compute if all paths incoming to the current program point has the definition $D: x = ...$ and there exists no reassignment of $x$ with something else after $D$
+  purpose: compute if all paths incoming to the current program point have the definition $D: x = ...$ and there exists no reassignment of $x$ with something else after $D$
   
   join operator = $\cap$ (set intersection)
 
@@ -558,7 +558,7 @@
   boundary condition:
 
   \begin{verbatim}
-  in(entry)(v) = top if v is a external unknown value
+  in(entry)(v) = top if v is an external unknown value
                = bot if v is uninitialized
 
   out(B)(v) = bot for all v, all B != entry
@@ -593,8 +593,8 @@
   external variables, eg:
   \begin{verbatim}
     x = read_io() //dynamic
-  \end{verbatim}, then
-  $x$ is mapped to $\top$
+  \end{verbatim}
+  then $x$ is mapped to $\top$
 
   other statements that do not modify variables, then use identity mapping: \verb|out = in|
 
@@ -618,7 +618,7 @@
 
   partial ordering: $set_1 \leq set_2 \iff set_1 \supseteq set_2$
 
-  bookkeeping: expression table lookup mapping operands tuple of expression to variable (SSA) holding the result (LHS of assignment to expressions); this expression is queried and mutated during  traversal of graph by the algorithm
+  bookkeeping: expression table lookup mapping operands tuple of expression to variable (SSA) holding the result (LHS of assignment to expressions); this table is queried and mutated during traversal of graph by the algorithm
 
   traversal order: dfs over dominator tree
 
@@ -647,7 +647,7 @@
       key = rhs
 
       // check using local_avai_exprs to make sure
-      // expression is available on every incoming paths;
+      // expression is available on every incoming path;
       //
       // use of exprs_table to see dominating variable
       if key in local_avai_exprs and
@@ -743,7 +743,7 @@
   \end{verbatim}
 
   other notes:\\
-  applying copy propagation may make variable live longer
+  applying copy propagation may make variables live longer
 
   \vfill\null
   \columnbreak
@@ -844,7 +844,7 @@
         for var on RHS of `S: x = expr`:
           live_vars.insert(var)
 
-      // note: conditional control flow are classified
+      // note: conditional control flow is classified
       // as having side effects, eg:
       // vars used in expr of `if(expr) {..}` are
       // treated as used in S
@@ -871,7 +871,7 @@
 
   post dominator tree
 
-  control dependence frontiers (reverse dominance frontiers)
+  control dependence (reverse / post-dominance frontiers)
 
   algorithm:
 
@@ -928,7 +928,7 @@
   nearest_live_post_dominator(B) =
     // use post dominance tree to query
     cur = ipdom(B)
-    // note: we can assume exit node have side effect and mark it
+    // note: we can assume exit node has side effects and mark it
     while cur != null and cur has no marked instructions:
       cur = ipdom(cur)
     cur
